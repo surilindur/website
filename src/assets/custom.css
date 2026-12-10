@@ -1,0 +1,65 @@
+:root {
+  --image-size: 3rem;
+}
+
+.term {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.term:has(small) {
+  display: grid;
+  grid-template-areas:
+    "image label"
+    "image small";
+  column-gap: 1rem;
+  row-gap: 0.2rem;
+  align-items: center;
+}
+
+.term:has(small):not(:has(img)) {
+  column-gap: 0;
+}
+
+.term:has(small) img {
+  grid-area: image;
+}
+
+.term:has(small) a,
+.term:has(small) span {
+  grid-area: label;
+}
+
+.term:has(small) small {
+  grid-area: small;
+}
+
+.term img {
+  width: var(--image-size);
+  height: var(--image-size);
+}
+
+.term pre {
+  font-size: var(--text-xs);
+}
+
+.term pre.error {
+  color: var(--destructive);
+  font-size: var(--text-xs);
+}
+
+.term a {
+  color: var(--color-accent-foreground);
+  max-width: fit-content;
+}
+
+.term a[rel*="external"]::after {
+  content: "⎘";
+  padding-left: 0.2rem;
+}
+
+.term small:not(:has(a)) {
+  color: var(--color-muted-foreground);
+}
