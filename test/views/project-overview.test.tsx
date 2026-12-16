@@ -78,7 +78,7 @@ describe("ProjectOverview", () => {
       "/sparql",
       "/sachem",
       "/overview",
-      "http://localhost:8101/",
+      import.meta.env.VITE_DOCS_URL,
     ]);
     // Each card's anchor wraps a real button carrying the action text; the
     // buttons are not flattened into the anchors via a render prop.

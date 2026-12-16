@@ -85,7 +85,7 @@ describe("Main", () => {
     expect(sparql?.getAttribute("data-query")).toContain("SELECT ?s ?p ?o");
     expect(sparql?.getAttribute("data-sparql-debugger")).toBe(import.meta.env.VITE_DEBUGGER_URL);
     expect(sparql?.getAttribute("data-endpoints")).toBe("9");
-    expect(sparql?.getAttribute("data-templates")).toBe(import.meta.env.VITE_TEMPLATES_URL);
+    expect(sparql?.getAttribute("data-templates")).toBe(import.meta.env.VITE_INLINE_TEMPLATES_URL);
   });
 
   it("passes the overview route props", async () => {
@@ -99,7 +99,7 @@ describe("Main", () => {
     const { container } = await renderAt("/inspect");
     const term = container.querySelector("[data-view='term']");
     expect(term?.getAttribute("data-endpoints")).toBe("9");
-    expect(term?.getAttribute("data-templates")).toBe(import.meta.env.VITE_TEMPLATES_URL);
+    expect(term?.getAttribute("data-templates")).toBe(import.meta.env.VITE_INLINE_TEMPLATES_URL);
   });
 
   it("passes the sachem route props", async () => {

@@ -24,7 +24,7 @@ const endpoints: ValueWithLabel[] = [
   { label: "Identifiers.org", value: "https://sparql.api.identifiers.org/sparql" },
 ];
 
-const templates = [import.meta.env.VITE_TEMPLATES_URL];
+const templates = [import.meta.env.VITE_INLINE_TEMPLATES_URL];
 
 function Main() {
   return (
