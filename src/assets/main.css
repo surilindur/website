@@ -1,0 +1,27 @@
+:root {
+  --content-margin: max(calc((100% - 1920px) / 2), 2rem);
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+body header,
+body main > *,
+body footer {
+  padding-left: var(--content-margin);
+  padding-right: var(--content-margin);
+}
+
+main:has(> section.summary) {
+  background: linear-gradient(0deg, #000000aa, #000000aa), url("/carousel-idsm.avif");
+  background-color: var(--color-black);
+  background-size: cover;
+  background-position: center;
+}

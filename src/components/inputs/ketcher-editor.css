@@ -1,0 +1,160 @@
+/**
+ * Ketcher overrides to make it follow the current Mantine theme.
+ * This will enable dark mode for the editor, as well, which is missing by default.
+ */
+
+/* Make the editor visually disabled */
+
+div[aria-disabled="true"] > div[data-ketcher-editor="true"] {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+div[aria-disabled="true"] > div[data-ketcher-editor="true"] * {
+  pointer-events: none;
+}
+
+/* Force font alignment */
+
+div[data-ketcher-editor="true"],
+div[data-ketcher-editor="true"] * {
+  font: unset;
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  transition: none;
+  animation: none;
+}
+
+/* Remove default white backgrounds */
+
+div[data-ketcher-editor="true"],
+div[data-ketcher-editor="true"] div,
+div[data-ketcher-editor="true"] button,
+div[data-ketcher-editor="true"] div[class^="BottomToolbar-module_group"] {
+  background: none;
+  box-shadow: none;
+}
+
+/* Remove padding and margins from toolbars */
+
+div[data-ketcher-editor="true"] div[class^="App-module_top"],
+div[data-ketcher-editor="true"] div[class^="App-module_top"] button.MuiButtonBase-root,
+div[data-ketcher-editor="true"] div[class^="BottomToolbar-module_root"],
+div[data-ketcher-editor="true"] div[class^="BottomToolbar-module_root"] div,
+div[data-ketcher-editor="true"] div[class^="BottomToolbar-module_root"] button,
+div[data-ketcher-editor="true"] div[class^="RightToolbar-module_root"],
+div[data-ketcher-editor="true"] div[class^="RightToolbar-module_root"] div,
+div[data-ketcher-editor="true"] div[class^="RightToolbar-module_root"] button,
+div[data-ketcher-editor="true"] div[class^="ToolbarMultiToolItem-module_portal"],
+div[data-ketcher-editor="true"] div[class^="ToolbarMultiToolItem-module_portal"] div,
+div[data-ketcher-editor="true"] div[class^="ToolbarMultiToolItem-module_portal"] button,
+div[data-ketcher-editor="true"] div[class^="LeftToolbar-module_root"],
+div[data-ketcher-editor="true"] div[class^="LeftToolbar-module_root"] div,
+div[data-ketcher-editor="true"] div[class^="LeftToolbar-module_root"] button,
+div[data-ketcher-editor="true"] div[class^="LeftToolbar-module_group"]:not(:last-of-type) {
+  margin: 0;
+  padding: 0;
+}
+
+div[class^="LeftToolbar-module_buttons"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+div[class*="App-module"] div:has(button) {
+  gap: 0.2rem;
+}
+
+div[data-ketcher-editor="true"] div[class^="RightToolbar-module_root"],
+div[data-ketcher-editor="true"] div[class^="RightToolbar-module_root"] div {
+  display: flex;
+  flex-direction: column;
+  width: unset;
+}
+
+/* Mui dropdown menu styling */
+
+div[data-ketcher-editor="true"] div.MuiPaper-root {
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+/* Ketcher button styling */
+
+div[data-ketcher-editor="true"] button,
+div[data-ketcher-editor="true"] div[class*="Toolbar-module_group"] button,
+div[data-ketcher-editor="true"] button[class^="ActionButton-module_button"],
+div[data-ketcher-editor="true"] button[class^="FloatingTools-module_item"] {
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+  border: none;
+}
+
+div[data-ketcher-editor="true"] button:hover,
+div[data-ketcher-editor="true"] button:active,
+div[data-ketcher-editor="true"] button.selected,
+div[data-ketcher-editor="true"] div[class*="Toolbar-module_group"] button:hover,
+div[data-ketcher-editor="true"] div[class*="Toolbar-module_group"] button:active,
+div[data-ketcher-editor="true"] div[class*="Toolbar-module_group"] button.selected,
+div[data-ketcher-editor="true"] button[class^="ActionButton-module_button"]:hover,
+div[data-ketcher-editor="true"] button[class^="ActionButton-module_button"]:active,
+div[data-ketcher-editor="true"] button[class^="ActionButton-module_button"][class*="selected"],
+div[data-ketcher-editor="true"] button[class^="FloatingTools-module_item"]:hover,
+div[data-ketcher-editor="true"] button[class^="FloatingTools-module_item"]:active,
+div[data-ketcher-editor="true"] button[class^="FloatingTools-module_item"][class*="selected"] {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+div[class^="App-module_top"] button:hover svg,
+div[class^="App-module_top"] button:active svg,
+div[class^="RightToolbar-module_group"] > div > button:hover span,
+div[class^="RightToolbar-module_group"] > div > button:active span,
+div[class^="FloatingTools-module_wrapper"] > button[class*="FloatingTools-module_item"]:hover svg,
+div[class^="FloatingTools-module_wrapper"] > button[class*="FloatingTools-module_item"]:active svg,
+div[class*="Toolbar-module_group"] button[class^="ActionButton-module_button"]:hover svg,
+div[class*="Toolbar-module_group"] button[class^="ActionButton-module_button"]:active svg,
+div[class*="Toolbar-module_group"]
+  button[class^="ActionButton-module_button"][class*="selected"]
+  svg {
+  color: var(--color-background);
+}
+
+/* Make all SVG elements use the current color */
+
+div[data-ketcher-editor="true"] svg {
+  color: var(--color-foreground);
+}
+
+div[data-ketcher-editor="true"] svg g[fill="#fff"],
+div[data-ketcher-editor="true"] svg g[fill="#000"],
+div[data-ketcher-editor="true"] svg g[fill="#333"],
+div[data-ketcher-editor="true"] svg g[fill="#000000"],
+div[data-ketcher-editor="true"] svg path[fill="#fff"],
+div[data-ketcher-editor="true"] svg path[fill="#000"],
+div[data-ketcher-editor="true"] svg path[fill="#333"],
+div[data-ketcher-editor="true"] svg path[fill="#000000"],
+div[data-ketcher-editor="true"] svg rect[fill="#fff"],
+div[data-ketcher-editor="true"] svg rect[fill="#000"],
+div[data-ketcher-editor="true"] svg rect[fill="#000000"],
+div[data-ketcher-editor="true"] svg circle[fill="#fff"],
+div[data-ketcher-editor="true"] svg circle[fill="#000"],
+div[data-ketcher-editor="true"] svg circle[fill="#000000"],
+div[data-ketcher-editor="true"] svg circle[fill="#b4b9d6"] {
+  fill: currentColor;
+}
+
+div[data-ketcher-editor="true"] svg g[stroke="#fff"],
+div[data-ketcher-editor="true"] svg g[stroke="#000"],
+div[data-ketcher-editor="true"] svg g[stroke="#0000000"],
+div[data-ketcher-editor="true"] svg path[stroke="#fff"],
+div[data-ketcher-editor="true"] svg path[stroke="#000"],
+div[data-ketcher-editor="true"] svg path[stroke="#000000"],
+div[data-ketcher-editor="true"] svg rect[stroke="#fff"],
+div[data-ketcher-editor="true"] svg rect[stroke="#000"],
+div[data-ketcher-editor="true"] svg rect[stroke="#000000"] {
+  stroke: currentColor;
+}

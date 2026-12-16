@@ -1,0 +1,3 @@
+.code-mirror-editor.readonly .cm-editor * {
+  filter: grayscale(1);
+}
