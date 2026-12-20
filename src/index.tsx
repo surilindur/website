@@ -13,7 +13,7 @@ import { BrowserRouter } from "react-router";
 createRoot(document.body).render(
   <StrictMode>
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Header />
         <Main />
         <Footer />
