@@ -61,8 +61,8 @@ vi.mock("@/hooks/use-search-parameter", async () => {
   const { useState } = await import("react");
   return {
     useSearchParameter: (key: string, fallback?: string) =>
-      useState<string | undefined>(() =>
-        new URLSearchParams(window.location.search).get(key) ?? fallback,
+      useState<string | undefined>(
+        () => new URLSearchParams(window.location.search).get(key) ?? fallback,
       ),
     useSearchParameterArray: (key: string, fallback?: string[]) =>
       useState<string[]>(() => {
