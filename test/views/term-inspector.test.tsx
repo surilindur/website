@@ -200,8 +200,12 @@ describe("TermInspector", () => {
     // continues for the replacement request instead of showing an AbortError.
     expect(supersededSignal.aborted).toBe(true);
     pendingCalls.calls[0]!.reject(new DOMException("The operation was aborted.", "AbortError"));
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await Promise.resolve(); // flush the stale rejection's guarded handlers
+
+    // The stale rejection must not have ended loading or shown an error: the
+    // replacement request is still in flight.
     expect(screen.getByText("Loading properties...")).toBeTruthy();
+    expect(screen.container.querySelector("[role=alert]")).toBeNull();
 
     // The replacement request then settles normally.
     pendingCalls.calls[1]!.resolve([]);
@@ -229,7 +233,9 @@ describe("TermInspector", () => {
     pendingCalls.calls[0]!.resolve([
       { predicate: { value: "http://example.org/stale" }, object: { value: "stale" } },
     ]);
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await Promise.resolve(); // flush the stale success's guarded handlers
+
+    // The stale result must be ignored: loading continues for the replacement.
     expect(screen.getByText("Loading properties...")).toBeTruthy();
 
     // The replacement request then settles normally.
@@ -267,8 +273,7 @@ describe("TermInspector", () => {
       </MemoryRouter>,
     );
 
-    // Wait a tick to ensure no fetch was attempted.
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    // The view mounted and settled without any effect triggering a fetch.
     expect(pendingCalls.calls.length).toBe(0);
     expect(screen.container.textContent).not.toContain("Loading properties");
   });

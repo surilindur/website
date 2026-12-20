@@ -24,7 +24,10 @@ describe("ResultTerm", () => {
     vi.restoreAllMocks();
   });
 
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it("renders a skeleton while the term is not yet visualised", async () => {
     const renderTerm = vi.fn((term: RDF.Term) => Promise.resolve(`<span>${term.value}</span>`));
@@ -37,7 +40,7 @@ describe("ResultTerm", () => {
       />,
     );
 
-    expect(container.querySelector(".term")).toBeNull();
+    expect(container.querySelector("[data-slot=skeleton]")).not.toBeNull(); // skeleton, not the term div
     expect(renderTerm).not.toHaveBeenCalled();
   });
 
@@ -106,6 +109,7 @@ describe("ResultTerm", () => {
   });
 
   it("copies the term value to the clipboard", async () => {
+    vi.useFakeTimers(); // required: CopyButton schedules a reset timeout after copying
     const writeTextSpy = vi
       .spyOn(globalThis.navigator.clipboard, "writeText")
       .mockImplementation(() => Promise.resolve());
@@ -125,13 +129,10 @@ describe("ResultTerm", () => {
 
     expect(writeTextSpy).toHaveBeenCalledWith("copy me");
 
-    // Click again while still in the copied state (check icon visible),
-    // then let the reset timeout fire and restore real timers.
-    vi.useFakeTimers();
+    // The confirmation is temporary: let the reset timeout fire.
     button.click();
     await Promise.resolve();
     await vi.advanceTimersByTimeAsync(1_000);
-    vi.useRealTimers();
   });
 
   it("shows no copy button without a term", async () => {

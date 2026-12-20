@@ -177,11 +177,11 @@ describe("QueryExamples", () => {
     );
 
     unmount();
-    const [, signal] = collectQueryExamplesSpy.mock.calls.at(-1)!;
-    expect(signal.aborted).toBe(true);
+    // The unmount cleanup must have aborted the in-flight fetch.
+    await vi.waitFor(() => expect((collectQueryExamplesSpy.mock.calls.at(-1)![1] as AbortSignal).aborted).toBe(true));
 
     state.resolve();
-    await Promise.resolve();
+    await Promise.resolve(); // let the guarded resolution settle without error
   });
 
   it("ignores a rejection that arrives after unmount", async () => {

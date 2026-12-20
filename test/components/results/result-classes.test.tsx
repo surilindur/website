@@ -128,13 +128,21 @@ describe("ResultClasses", () => {
 
   it("does not report an error when the request is aborted before failure", async () => {
     const lateRejection = new Error("late failure");
+    let rejectCollect: ((error: Error) => void) | undefined;
     collectSpy.mockReturnValue(
-      new Promise((_resolve, reject) => setTimeout(() => reject(lateRejection), 0)),
+      new Promise((_resolve, reject) => {
+        rejectCollect = reject;
+      }),
     );
 
     await render(<ResultClasses endpoint="e" term="t" onError={onError} />);
     runEffect().controller.abort();
 
+    // Reject only after the abort, then let the .catch handler run to completion so
+    // no rejection escapes as an unhandled error. flushPromises yields twice: once
+    // for the rejection itself and once for the promise chain's catch callback.
+    rejectCollect!(lateRejection);
+    await flushPromises();
     await flushPromises();
     expect(onError).not.toHaveBeenCalled();
   });

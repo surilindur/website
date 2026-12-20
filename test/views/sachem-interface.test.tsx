@@ -53,6 +53,25 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+// The view declares 14 search parameters, so the real hook performs ~9 replaceState
+// writes per render — over WebKit's 100-per-10s budget for a single file. Mirror the
+// hook with plain state seeded from the URL; the real hook keeps coverage via its own
+// suite (test/hooks/use-search-parameter.test.ts).
+vi.mock("@/hooks/use-search-parameter", async () => {
+  const { useState } = await import("react");
+  return {
+    useSearchParameter: (key: string, fallback?: string) =>
+      useState<string | undefined>(() =>
+        new URLSearchParams(window.location.search).get(key) ?? fallback,
+      ),
+    useSearchParameterArray: (key: string, fallback?: string[]) =>
+      useState<string[]>(() => {
+        const values = new URLSearchParams(window.location.search).getAll(key);
+        return values.length > 0 ? values : (fallback ?? []);
+      }),
+  };
+});
+
 vi.mock("@/hooks/use-sachem-search", async () => {
   const { useState } = await import("react");
   // Mirror the real hook: state is owned by the hook itself so starting or settling a
