@@ -1,0 +1,27 @@
+.cm-editor {
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--input);
+}
+
+.cm-editor,
+.cm-scroller {
+  border-radius: var(--radius);
+}
+
+.cm-editor * {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-normal);
+}
+
+.cm-editor.ͼ1.cm-focused {
+  outline: none;
+}
+
+.cm-editor .cm-content[aria-readonly="true"] {
+  filter: grayscale(1);
+}

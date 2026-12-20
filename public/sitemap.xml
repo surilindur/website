@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://idsm.elixir-czech.cz/</loc>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://idsm.elixir-czech.cz/overview</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://idsm.elixir-czech.cz/sparql</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://idsm.elixir-czech.cz/sachem</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://idsm.elixir-czech.cz/inspect</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://idsm.elixir-czech.cz/robots.txt</loc>
+        <priority>0.2</priority>
+    </url>
+</urlset>

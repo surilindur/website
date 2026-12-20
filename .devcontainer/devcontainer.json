@@ -1,0 +1,29 @@
+{
+  "name": "Node.js & TypeScript",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:dev-26",
+  "onCreateCommand": "npm install --force --global corepack",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bradlc.vscode-tailwindcss",
+        "editorconfig.editorconfig",
+        "github.vscode-github-actions",
+        "oxc.oxc-vscode",
+        "redhat.vscode-xml"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true,
+        "editor.quickSuggestions": {
+          "strings": "on"
+        },
+        "files.associations": {
+          "*.css": "tailwindcss"
+        },
+        "json.schemaDownload.trustedDomains": {
+          "https://ui.shadcn.com/schema.json": true
+        }
+      }
+    }
+  }
+}

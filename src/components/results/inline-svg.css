@@ -1,0 +1,4 @@
+span.inlinesvg > svg {
+  width: auto;
+  height: 70%;
+}
