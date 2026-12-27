@@ -60,7 +60,14 @@ function KetcherEditor(props: {
   };
 
   return (
-    <div className="flex flex-col grow ketcher-container" aria-disabled={props.disabled}>
+    // The wrapper carries a role and name so the drawing area is announced; Ketcher's
+    // internal toolbar remains reachable through its own controls.
+    <div
+      className="flex flex-col grow ketcher-container"
+      role="group"
+      aria-label="Structure drawing editor"
+      aria-disabled={props.disabled}
+    >
       <Editor
         structServiceProvider={structServiceProvider}
         disableMacromoleculesEditor

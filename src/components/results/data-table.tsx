@@ -1,37 +1,29 @@
 import {
   useTable,
-  createSortedRowModel,
-  createPaginatedRowModel,
   columnFilteringFeature,
   filterFn_includesString,
+  createPaginatedRowModel,
   rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_text,
   tableFeatures,
   type ColumnDef,
   type RowData,
-  type SortingState,
 } from "@tanstack/react-table";
 import { Pagination } from "@/components/results/pagination";
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useState } from "react";
 
 const features = tableFeatures({
   columnFilteringFeature,
   filterFns: { includesString: filterFn_includesString },
   paginatedRowModel: createPaginatedRowModel(),
   rowPaginationFeature,
-  rowSortingFeature,
-  sortedRowModel: createSortedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
 
 const pageSize = 100;
@@ -43,8 +35,6 @@ function DataTable<TData extends RowData>(props: {
   data: TData[];
   note: string | undefined;
 }) {
-  const [sorting, setSorting] = useState<SortingState>([]);
-
   const table = useTable({
     features,
     data: props.data,
@@ -52,26 +42,23 @@ function DataTable<TData extends RowData>(props: {
     initialState: {
       pagination: { pageIndex: 0, pageSize },
     },
-    onSortingChange: setSorting,
-    state: {
-      sorting,
-    },
   });
 
   return (
     <div>
       <div className="overflow-hidden rounded-md border">
         <Table>
+          {/* The caption gives the table an accessible name; screen readers announce it
+              when focus enters the table region. */}
+          <TableCaption>{props.note}</TableCaption>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
-                  return (
-                    <TableHead key={header.id} className="px-0 w-0">
-                      {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                    </TableHead>
-                  );
-                })}
+                {headerGroup.headers.map((header) => (
+                  <TableHead key={header.id} className="px-0 w-0">
+                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                  </TableHead>
+                ))}
               </TableRow>
             ))}
           </TableHeader>

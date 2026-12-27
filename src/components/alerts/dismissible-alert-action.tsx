@@ -6,7 +6,7 @@ function DismissibleAlertAction(props: { onDismiss?: () => void }) {
   return props.onDismiss ? (
     <AlertAction>
       <Button size="icon-xs" variant="ghost" aria-label="Dismiss" onClick={props.onDismiss}>
-        <IconX />
+        <IconX aria-hidden="true" />
       </Button>
     </AlertAction>
   ) : (

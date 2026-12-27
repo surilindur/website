@@ -1,6 +1,7 @@
 import { KetcherEditor } from "@/components/inputs/ketcher-editor";
 import { useSearchParameter, useSearchParameterArray } from "@/hooks/use-search-parameter";
 import { ErrorList } from "@/components/alerts/error-list";
+import { SuccessAlert } from "@/components/alerts/success-alert";
 import { useErrors } from "@/hooks/use-errors";
 import { Button } from "@/components/ui/button";
 import { IconCode, IconDownload, IconPlayerPlay } from "@tabler/icons-react";
@@ -161,6 +162,8 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
 
   const handleShowQuery = () => {
     open(generateQueryUrl(), "_blank");
+    // A new tab gives no in-page feedback; announce it so the action is not silent.
+    setNotice("The query was opened in a new tab.");
   };
 
   const handleDownloadResults = () => {
@@ -180,9 +183,13 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
         link.download = "results.tsv";
         link.click();
         URL.revokeObjectURL(url);
+        setNotice("The results were downloaded.");
       })
       .catch(addError);
   };
+
+  // Confirms silent success actions (new tab, download) without stealing focus.
+  const [notice, setNotice] = useState<string | undefined>(undefined);
 
   const handleSetPage = (newPage: number) => {
     executeQuery(newPage);
@@ -302,7 +309,7 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
               disabled={!molfile || datasets.length === 0 || busy}
               onClick={handleShowQuery}
             >
-              <IconCode />
+              <IconCode aria-hidden="true" />
             </Button>
             <Button
               aria-label="Download results"
@@ -310,7 +317,7 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
               disabled={!molfile || datasets.length === 0 || busy}
               onClick={handleDownloadResults}
             >
-              <IconDownload />
+              <IconDownload aria-hidden="true" />
             </Button>
             <Button
               variant={busy ? "destructive" : "default"}
@@ -325,7 +332,7 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
                 </>
               ) : (
                 <>
-                  <IconPlayerPlay />
+                  <IconPlayerPlay aria-hidden="true" />
                   Search
                 </>
               )}
@@ -333,6 +340,7 @@ function SachemInterface(props: { endpoint: string; pageSize: number }) {
           </ButtonGroup>
         </div>
       </div>
+      {notice ? <SuccessAlert message={notice} onDismiss={() => setNotice(undefined)} /> : null}
       <ErrorList errors={errors} onDismiss={dismissError} />
       {result && result.type === "bindings" ? (
         <ResultCards

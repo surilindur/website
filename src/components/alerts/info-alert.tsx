@@ -4,7 +4,7 @@ import { IconInfoCircle } from "@tabler/icons-react";
 function InfoAlert(props: { message: string }) {
   return (
     <Alert variant="default">
-      <IconInfoCircle />
+      <IconInfoCircle aria-hidden="true" />
       <AlertTitle>{props.message}</AlertTitle>
     </Alert>
   );

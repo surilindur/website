@@ -38,7 +38,11 @@ function SelectSlider(props: {
       </div>
     </>
   ) : (
-    <Skeleton className="h-4 w-full rounded-full" />
+    // The placeholder is transient loading state, not real content: hide it and announce busy.
+    <div aria-busy="true">
+      <FieldLabel>{props.label}</FieldLabel>
+      <Skeleton className="h-4 w-full rounded-full" aria-hidden="true" />
+    </div>
   );
 }
 

@@ -21,7 +21,11 @@ function CopyButton(props: { value: string }) {
       className="text-muted-foreground"
       onClick={copyHandler}
     >
-      {copied ? <IconCheck className="size-3" /> : <IconCopy className="size-3" />}
+      {copied ? (
+        <IconCheck aria-hidden="true" className="size-3" />
+      ) : (
+        <IconCopy aria-hidden="true" className="size-3" />
+      )}
     </Button>
   );
 }

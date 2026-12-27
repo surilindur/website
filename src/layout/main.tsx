@@ -28,7 +28,8 @@ const templates = [import.meta.env.VITE_INLINE_TEMPLATES_URL];
 
 function Main() {
   return (
-    <main className="flex flex-col grow">
+    // id matches the skip link in Header so keyboard users can bypass the navigation.
+    <main id="main" className="flex flex-col grow">
       <Routes>
         <Route path="/" element={<ProjectOverview />} />
         <Route path="/overview" element={<SchemaOverview endpoints={endpoints} />} />

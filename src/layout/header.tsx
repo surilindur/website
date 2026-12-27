@@ -34,6 +34,10 @@ function Header() {
 
   return (
     <header className="flex flex-row py-3 border-b items-center">
+      {/* Skip link: visually hidden until focused, jumps past the navigation to Main. */}
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50">
+        Skip to content
+      </a>
       <NavLink to="/" className="mr-auto my-auto" aria-label="Frontpage">
         <IDSMLogo />
       </NavLink>
@@ -71,11 +75,11 @@ function Header() {
         }}
       >
         {theme.theme === "dark" ? (
-          <IconMoon />
+          <IconMoon aria-hidden="true" />
         ) : theme.theme === "light" ? (
-          <IconSun />
+          <IconSun aria-hidden="true" />
         ) : (
-          <IconCircleHalf2 />
+          <IconCircleHalf2 aria-hidden="true" />
         )}
       </Button>
       <a
@@ -83,9 +87,9 @@ function Header() {
         rel="external"
         target="_blank"
         className="px-4"
-        aria-label="GitHub repository"
+        aria-label="GitHub repository (opens in a new tab)"
       >
-        <IconBrandGithubFilled className="h-4" />
+        <IconBrandGithubFilled aria-hidden="true" className="h-4" />
       </a>
     </header>
   );

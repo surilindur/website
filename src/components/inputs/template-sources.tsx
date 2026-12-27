@@ -61,7 +61,7 @@ function TemplateSources(props: {
             aria-label="Query templates"
             variant="outline"
           >
-            {loading ? <Spinner /> : <IconTemplate />}
+            {loading ? <Spinner /> : <IconTemplate aria-hidden="true" />}
           </Button>
         }
       />

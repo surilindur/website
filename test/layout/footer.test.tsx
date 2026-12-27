@@ -38,10 +38,21 @@ describe("Footer", () => {
     // flattened into the anchors via a render prop.
     for (const anchor of anchors) {
       expect(anchor.getAttribute("href")?.startsWith("http")).toBe(true);
+      // "external" marks the link as off-site; "_blank" isolates the opened page.
       expect(anchor.getAttribute("rel")).toBe("external");
       expect(anchor.querySelector("a")).toBe(null);
       expect(anchor.querySelector("button")).not.toBeNull();
     }
+
+    // Logo-only anchors announce their destination through an accessible name.
+    const logoAnchors = [...container.querySelectorAll("a[target='_blank']")].filter((a) =>
+      a.querySelector("svg"),
+    );
+    expect(logoAnchors.map((a) => a.getAttribute("aria-label"))).toEqual([
+      "IOCB Prague (opens in a new tab)",
+      "TAČR (opens in a new tab)",
+      "ELIXIR Czech Republic (opens in a new tab)",
+    ]);
   });
 
   it("renders the logos and copyright with the current year", async () => {

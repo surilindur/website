@@ -14,8 +14,9 @@ function Pagination(props: {
       {props.note ? (
         <span className="text-xs text-muted-foreground mr-auto">{props.note}</span>
       ) : null}
+      {/* The row range changes without moving focus when a new page loads, so it is announced. */}
       {props.resultCount > 0 ? (
-        <span className="text-xs text-muted-foreground">
+        <span className="text-xs text-muted-foreground" role="status">
           {`Showing rows [ ${props.page * props.pageSize + 1} .. ${
             props.page * props.pageSize + Math.min(props.pageSize, props.resultCount)
           } ]`}

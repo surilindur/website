@@ -105,7 +105,12 @@ function SchemaOverview(props: { endpoints: ValueWithLabel[] }) {
   return (
     <div className="schema-overview flex flex-col grow py-4">
       {status ? (
-        <div className="py-8 border rounded-md flex flex-col gap-2 justify-center grow">
+        // role=status announces loading progress updates to screen readers.
+        <div
+          aria-busy="true"
+          className="py-8 border rounded-md flex flex-col gap-2 justify-center grow"
+          role="status"
+        >
           <Spinner className="mx-auto" />
           <span className="text-muted-foreground text-sm mx-auto">{status}</span>
         </div>

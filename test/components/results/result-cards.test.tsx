@@ -64,6 +64,7 @@ describe("ResultCards", () => {
     // The unknown compound falls back to its own uri as the link.
     expect(links[1]!.getAttribute("href")).toBe("https://example.org/x");
     expect(links[0]!.getAttribute("target")).toBe("_blank");
+    // "external" marks the link as off-site; "_blank" isolates the opened page.
     expect(links[0]!.getAttribute("rel")).toBe("external");
     // The unknown compound has no image, so a placeholder is shown instead.
     expect(document.body.textContent).toContain("No image");

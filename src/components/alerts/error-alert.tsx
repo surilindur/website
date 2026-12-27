@@ -5,7 +5,7 @@ import { DismissibleAlertAction } from "@/components/alerts/dismissible-alert-ac
 function ErrorAlert(props: { error: Error; onDismiss?: () => void }) {
   return (
     <Alert variant="destructive">
-      <IconAlertCircle />
+      <IconAlertCircle aria-hidden="true" />
       <AlertTitle>{props.error.message}</AlertTitle>
       <DismissibleAlertAction onDismiss={props.onDismiss} />
       {props.error.stack ? (

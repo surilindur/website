@@ -61,8 +61,10 @@ describe("SelectOne", () => {
       />,
     );
 
+    // The skeleton is hidden from AT while its busy wrapper announces loading.
     expect(screen.container.querySelector('[data-slot="skeleton"]')).toBeTruthy();
-    expect(screen.container.querySelector("label")).toBeNull();
+    expect(screen.container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.getByText("Colors")).toBeTruthy();
   });
 
   it("renders an item per entry and calls onChange with the key when selected", async () => {

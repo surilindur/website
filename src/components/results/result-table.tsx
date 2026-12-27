@@ -7,8 +7,6 @@ import { InfoAlert } from "@/components/alerts/info-alert";
 import { formatDuration } from "@/logic/helpers";
 import type { QueryResult } from "@/logic/types";
 import type { TemplateRenderer } from "@idsm-src/template-renderer";
-import { Button } from "@/components/ui/button";
-import { IconArrowsUpDown } from "@tabler/icons-react";
 
 type RowType = Record<string, RDF.Term>;
 type RowModel = RowType & RowData;
@@ -26,16 +24,7 @@ function ResultTable(props: { result: QueryResult; renderer: TemplateRenderer })
         columns: columnHelper.columns(
           props.result.variables.map((v) =>
             columnHelper.accessor(v.value, {
-              header: ({ column }) => (
-                <Button
-                  variant="ghost"
-                  onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                  className="px-2"
-                >
-                  {v.value}
-                  <IconArrowsUpDown className="ml-2 size-4 text-muted-foreground" />
-                </Button>
-              ),
+              header: () => v.value,
               cell: ({ row }) => (
                 <ResultTerm term={row.getValue(v.value)} renderer={props.renderer} />
               ),
