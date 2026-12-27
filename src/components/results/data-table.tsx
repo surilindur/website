@@ -12,7 +12,6 @@ import { Pagination } from "@/components/results/pagination";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -48,9 +47,6 @@ function DataTable<TData extends RowData>(props: {
     <div>
       <div className="overflow-hidden rounded-md border">
         <Table>
-          {/* The caption gives the table an accessible name; screen readers announce it
-              when focus enters the table region. */}
-          <TableCaption>{props.note}</TableCaption>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
