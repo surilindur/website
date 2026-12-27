@@ -17,7 +17,18 @@ function CodeMirrorEditor(props: UseCodeMirror) {
     setContainer(editor.current);
   }, [editor.current]);
 
-  return <div className="code-mirror-editor" ref={editor}></div>;
+  // CodeMirror's editable content is a contenteditable region, which most assistive
+  // technologies do not announce. The mount point stands in as its labelled proxy:
+  // `aria-label` is spread onto this div by ReactCodeMirror, so reuse it here too and
+  // keep the container a plain group when no name is given.
+  return (
+    <div
+      className="code-mirror-editor"
+      ref={editor}
+      role={props["aria-label"] ? "group" : undefined}
+      aria-label={props["aria-label"]}
+    ></div>
+  );
 }
 
 export { CodeMirrorEditor };

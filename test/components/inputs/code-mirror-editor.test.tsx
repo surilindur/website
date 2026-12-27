@@ -35,6 +35,25 @@ describe("CodeMirrorEditor", () => {
 
     const div = container.querySelector(".code-mirror-editor") as HTMLDivElement;
     expect(setContainer).toHaveBeenCalledWith(div);
+
+    // Without a name the mount point is not a labelled group.
+    expect(div.getAttribute("role")).toBeNull();
+    expect(div.getAttribute("aria-label")).toBeNull();
+  });
+
+  it("labels the mount point when an aria-label is given", async () => {
+    const props: React.ComponentProps<typeof CodeMirrorEditor> = {
+      value: "",
+      onChange: () => {},
+      "aria-label": "SPARQL query",
+    };
+
+    const { container } = await render(<CodeMirrorEditor {...props} />);
+
+    // The container stands in for the contenteditable region as a labelled group.
+    const div = container.querySelector(".code-mirror-editor") as HTMLDivElement;
+    expect(div.getAttribute("role")).toBe("group");
+    expect(div.getAttribute("aria-label")).toBe("SPARQL query");
   });
 
   it("includes custom extensions alongside the sparql extension", async () => {

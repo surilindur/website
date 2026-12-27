@@ -5,7 +5,7 @@ import { DismissibleAlertAction } from "@/components/alerts/dismissible-alert-ac
 function SuccessAlert(props: { message: string; onDismiss?: () => void }) {
   return (
     <Alert variant="default" className="text-confirm">
-      <IconCircleCheck />
+      <IconCircleCheck aria-hidden="true" />
       <AlertTitle className="text-confirm">{props.message}</AlertTitle>
       <DismissibleAlertAction onDismiss={props.onDismiss} />
     </Alert>

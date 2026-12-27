@@ -15,13 +15,13 @@ function ResultDebug(props: { result: { tree: QueryDebugNode }; onError: (error:
   const renderNodeSummary = (node: QueryDebugNode): React.JSX.Element => (
     <>
       {node.state === "CANCELLED" ? (
-        <IconAlertCircle />
+        <IconAlertCircle aria-hidden="true" />
       ) : node.state === "ERROR" ? (
-        <IconAlertCircle className="text-destructive" />
+        <IconAlertCircle aria-hidden="true" className="text-destructive" />
       ) : node.state === "IN_PROGRESS" ? (
         <Spinner />
       ) : (
-        <IconCircleCheck className="text-confirm" />
+        <IconCircleCheck aria-hidden="true" className="text-confirm" />
       )}
       <span className="flex w-full gap-2 text-left font-normal">
         <span className="grow mb-auto mt-auto">{node.endpoint}</span>
@@ -65,7 +65,11 @@ function ResultDebug(props: { result: { tree: QueryDebugNode }; onError: (error:
             />
           }
         >
-          <IconChevronRight className="transition-transform group-data-panel-open/button:rotate-90" />
+          {/* The chevron indicates expandability visually; the trigger's text carries the name. */}
+          <IconChevronRight
+            aria-hidden="true"
+            className="transition-transform group-data-panel-open/button:rotate-90"
+          />
           {renderNodeSummary(node)}
         </CollapsibleTrigger>
         <CollapsibleContent>

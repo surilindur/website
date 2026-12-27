@@ -79,9 +79,14 @@ describe("Header", () => {
       import.meta.env.VITE_GITHUB_URL,
     );
 
-    // Logo link, mobile menu links, and desktop nav links are plain anchors.
+    // Logo link, mobile menu links, and desktop nav links are plain anchors. The first
+    // anchor is the skip link targeting the main landmark.
     const triggerTexts = [...container.querySelectorAll("a")].map((a) => a.textContent);
+    expect(container.querySelector('header > a[href="#main"]')?.textContent).toBe(
+      "Skip to content",
+    );
     expect(triggerTexts).toEqual([
+      "Skip to content",
       "",
       "Overview",
       "Query",
@@ -103,11 +108,13 @@ describe("Header", () => {
 
     const docsLink = container.querySelector(`a[href="${import.meta.env.VITE_DOCS_URL}"]`);
     expect(docsLink?.getAttribute("target")).toBe("_blank");
+    // "external" marks the link as off-site; "_blank" isolates the opened page.
     expect(docsLink?.getAttribute("rel")).toBe("external");
 
     const github = container.querySelector(".github-icon")?.parentElement;
     expect(github?.getAttribute("target")).toBe("_blank");
     expect(github?.getAttribute("rel")).toBe("external");
+    expect(github?.getAttribute("aria-label")).toBe("GitHub repository (opens in a new tab)");
   });
 
   it.each<[typeof currentTheme, string]>([

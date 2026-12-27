@@ -12,6 +12,7 @@ function QueryEditor(props: {
 
   return (
     <CodeMirrorEditor
+      aria-label="SPARQL query"
       className={"flex grow"}
       readOnly={props.disabled}
       value={props.value}

@@ -37,17 +37,27 @@ function Footer() {
     <footer className="py-8 border-t flex flex-row gap-2">
       <div className="flex flex-col gap-8 grow justify-between">
         <div className="flex flex-row items-center justify-start gap-8">
-          <a href="https://www.uochb.cz/en" rel="external" target="_blank" aria-label="IOCB Prague">
+          <a
+            href="https://www.uochb.cz/en"
+            rel="external"
+            target="_blank"
+            aria-label="IOCB Prague (opens in a new tab)"
+          >
             <IOCBLogo />
           </a>
-          <a href="https://tacr.gov.cz/en/" rel="external" target="_blank" aria-label="TAČR">
+          <a
+            href="https://tacr.gov.cz/en/"
+            rel="external"
+            target="_blank"
+            aria-label="TAČR (opens in a new tab)"
+          >
             <TACRLogo />
           </a>
           <a
             href="https://www.elixir-czech.cz/"
             rel="external"
             target="_blank"
-            aria-label="ELIXIR Czech Republic"
+            aria-label="ELIXIR Czech Republic (opens in a new tab)"
           >
             <ELIXIRCZLogo />
           </a>

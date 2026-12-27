@@ -54,7 +54,7 @@ function QueryExamples(props: {
         aria-label="Query examples"
         variant="outline"
       >
-        {loading ? <Spinner /> : <IconBulb />}
+        {loading ? <Spinner /> : <IconBulb aria-hidden="true" />}
       </Button>
       <CommandDialog className="min-w-4/5 top-1/5" open={open} onOpenChange={setOpen}>
         <Command>

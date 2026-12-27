@@ -168,6 +168,15 @@ describe("SachemInterface", () => {
     await screen.getByRole("button", { name: "Show query" }).click();
 
     expect(openSpy).toHaveBeenCalledOnce();
+
+    // The new-tab action is confirmed with a dismissible success alert.
+    await vi.waitFor(() => {
+      expect(screen.container.textContent).toContain("The query was opened in a new tab.");
+    });
+
+    // Dismissing the alert clears the notice again.
+    await screen.getByRole("button", { name: "Dismiss" }).click();
+    expect(screen.container.textContent).not.toContain("The query was opened in a new tab.");
   });
 
   it("downloads results as TSV without leaving the page", async () => {
@@ -187,6 +196,11 @@ describe("SachemInterface", () => {
     await vi.waitFor(() => {
       expect(objectUrlMocks.blob?.type).toBe("text/tab-separated-values");
       expect(objectUrlMocks.blob?.size).toBe(7);
+    });
+
+    // The download is confirmed with a dismissible success alert.
+    await vi.waitFor(() => {
+      expect(screen.container.textContent).toContain("The results were downloaded.");
     });
   });
 

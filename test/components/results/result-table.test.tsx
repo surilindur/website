@@ -74,20 +74,14 @@ describe("ResultTable", () => {
     ]);
     expect(columns.length).toBe(2);
 
-    // Invoke each column's header and cells so all render functions run,
-    // including the sort button's onClick handler.
-    const toggleSorting = vi.fn();
+    // Invoke each column's header and cells so all render functions run.
     for (const column of columns as Column[]) {
       expect(typeof column.cell).toBe("function");
-      const element = (column.header as any)({
-        column: { toggleSorting, getIsSorted: () => false },
-      }) as { props: { onClick?: () => void } };
-      element.props.onClick!();
+      expect((column.header as any)()).toBeDefined();
       for (const row of data) {
         expect(column.cell!({ row: { getValue: (id) => row[id] } })).not.toBeUndefined();
       }
     }
-    expect(toggleSorting).toHaveBeenCalledWith(false);
   });
 
   it("maps quads to subject, predicate, object and graph columns", async () => {

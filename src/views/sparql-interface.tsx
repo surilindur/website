@@ -99,7 +99,7 @@ function SPARQLInterface(props: {
             aria-label="Debug query"
             variant="outline"
           >
-            <IconBug />
+            <IconBug aria-hidden="true" />
           </Button>
           <Button
             className="w-36"
@@ -114,7 +114,7 @@ function SPARQLInterface(props: {
               </>
             ) : (
               <>
-                <IconPlayerPlay />
+                <IconPlayerPlay aria-hidden="true" />
                 Execute
               </>
             )}
