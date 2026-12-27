@@ -113,7 +113,9 @@ function SchemaOverview(props: { endpoints: ValueWithLabel[] }) {
         <></>
       )}
       <ErrorList errors={errors} onDismiss={dismissError} />
-      <div ref={overviewContainer} className={"aspect-video" + (status ? " hidden" : "")} />
+      <div className={"h-[75svh] lg:h-auto lg:aspect-video" + (status ? " hidden" : "")}>
+        <div ref={overviewContainer} />
+      </div>
     </div>
   );
 }

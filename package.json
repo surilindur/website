@@ -19,7 +19,7 @@
     "@fontsource-variable/roboto": "^5.0.0",
     "@fontsource-variable/roboto-mono": "^5.0.0",
     "@idsm-src/template-renderer": "https://github.com/surilindur/template-renderer#fed1facbf061933d43af262682bb324827b59ca9",
-    "@sib-swiss/sparql-overview": "https://github.com/galgonek/sparql-editor/releases/download/overview-v0.1.0/sib-swiss-sparql-overview-0.1.0.tgz",
+    "@sib-swiss/sparql-overview": "https://github.com/galgonek/sparql-editor/releases/download/overview-v0.2.0/sib-swiss-sparql-overview-0.2.0.tgz",
     "@tabler/icons-react": "^3.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@tanstack/react-table": "^9.0.0",
